@@ -16,6 +16,13 @@ class CategoryForm(forms.ModelForm):
             'placeholder': 'Введіть назву'
         })
     )
+    image = forms.ImageField(
+        label="Зображення категорії",
+        required=False,
+        widget=forms.ClearableFileInput(attrs={
+            "class": "form-control",
+        })
+    )
 
     class Meta:
         model = Category
@@ -45,6 +52,13 @@ class BookForm(forms.ModelForm):
         label='Категорії', queryset=Category.objects.all(), required=False,
         widget=forms.SelectMultiple(attrs={
             'class': 'form-control js-select2'
+        })
+    )
+    image = forms.ImageField(
+        label="Зображення товару",
+        required=False,
+        widget=forms.ClearableFileInput(attrs={
+            "class": "form-control",
         })
     )
 

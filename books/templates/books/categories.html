@@ -4,30 +4,38 @@
 {% block content %}
 <h1 class="text-center my-4">Категорії</h1>
 
-<div class="row">
-    <div class="col-md-8 mx-auto my-2">
-        <table class="table table-striped">
-            {% for object in object_list %}
-            <tr>
-                <td class="align-middle">
-                    <a href="{% url 'books:category_detail' pk=object.id %}">
-                        {{ object.name }}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for category in object_list %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            {% if category.image %}
+            <img src="{{ category.image.url }}" class="card-img-top mx-auto d-block" alt="{{ category.name }}"
+                style="max-width: 200px; max-height: 200px; height: 200px; object-fit: contain;">
+            {% else %}
+            <div class="bg-light text-muted text-center py-5">
+                Зображення відсутнє
+            </div>
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">{{ category.name }}</h5>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <a href="{% url 'books:category_detail' pk=category.pk %}" class="btn btn-outline-primary btn-sm">
+                        Переглянути
                     </a>
-                </td>
-                <td class="text-end">
-                    <a href="{% url 'books:category_update' pk=object.id %}">
-                        <button type="button" class="btn btn-outline-success btn-sm">Редагувати</button>
+                    <a href="{% url 'books:category_update' pk=category.pk %}" class="btn btn-outline-success btn-sm">
+                        Редагувати
                     </a>
-                </td>
-                <td class="text-end" style="width: 100px;">
-                    <a href="{% url 'books:category_delete' pk=object.id %}">
-                        <button type="button" class="btn btn-outline-danger btn-sm">Видалити</button>
+                    <a href="{% url 'books:category_delete' pk=category.pk %}" class="btn btn-outline-danger btn-sm">
+                        Видалити
                     </a>
-                </td>
-            </tr>
-            {% endfor %}
-        </table>
+                </div>
+            </div>
+        </div>
     </div>
+    {% empty %}
+    <p>Категорій поки немає.</p>
+    {% endfor %}
 </div>
 
 {% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Мої замовлення{% endblock %}
+
+{% block content %}
+<h1 class="my-4">Мої замовлення</h1>
+
+{% if orders %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Номер замовлення</th>
+                    <th>Дата</th>
+                    <th>Товари</th>
+                    <th>Сума</th>
+                    <th>Статус</th>
+                    <th>Оплата</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ order.order_number }}</td>
+
+                        <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+
+                        <td>
+                            <ul class="mb-0 ps-3">
+                                {% for item in order.items.all %}
+                                    <li>
+                                        {{ item.book.name }}
+                                        × {{ item.quantity }}
+                                    </li>
+                                {% empty %}
+                                    <li>Товарів немає</li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+
+                        <td>{{ order.total_amount }} грн.</td>
+
+                        <td>
+                            <span class="badge bg-secondary">
+                                {{ order.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>{{ order.get_payment_status_display }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        Ви ще не маєте оформлених замовлень.
+    </div>
+{% endif %}
+
+<a href="{% url 'books:book' %}"
+   class="btn btn-primary">
+    Перейти до каталогу
+</a>
+{% endblock %}

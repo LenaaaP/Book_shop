@@ -3,9 +3,19 @@
 
 {% block content %}
 <h1 class="my-4">Інформація про категорію</h1>
+
+{% if object.image %}
+    <img
+        src="{{ object.image.url }}"
+        class="img-fluid rounded mb-4"
+        alt="{{ object.name }}"
+        style="max-height: 300px; object-fit: contain;"
+    >
+{% endif %}
+
 <div class="row">
     <div class="col">
-        <p><strong>Назва:</strong> {{ object.name }}</p>
+        <h1>{{ object.name }}</h1>
     </div>
 </div>
 

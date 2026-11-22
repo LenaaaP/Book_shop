@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-u7c=qbg602f2!m1_3x%ypf(dao6oyqjjpa(_a)$1u!km38b3jy
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -38,6 +38,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'books',
+    'orders',
+    "allauth",
+    "allauth.account",
+    "debug_toolbar"
 ]
 
 MIDDLEWARE = [
@@ -48,6 +52,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "allauth.account.middleware.AccountMiddleware",
+    "debug_toolbar.middleware.DebugToolbarMiddleware",
 ]
 
 ROOT_URLCONF = 'book_shop.urls'
@@ -142,6 +148,10 @@ LOGGING = {
             'format': '{levelname} {asctime} {module} {message}',
             'style': '{',
         },
+         "for_errors": {
+            "format": "{levelname} {asctime} {name} {message}",
+            "style": "{",
+        },
     },
     'handlers': {
         'console': {
@@ -152,9 +162,16 @@ LOGGING = {
         'file': {
             'level': 'DEBUG',
             'class': 'logging.FileHandler',
+            # Створюємо шлях до файлу log/application.log
             'filename': BASE_DIR.joinpath('log/application.log'),
             'formatter': 'verbose',
-        }
+        },
+        "errors_file": {
+            "level": "ERROR",
+            "class": "logging.FileHandler",
+            "filename": BASE_DIR.joinpath('log/django_errors.log'),
+            "formatter": "for_errors",
+        },
     },
     'loggers': {
         'django.request': {
@@ -166,5 +183,39 @@ LOGGING = {
             'level': 'DEBUG',
             'handlers': ['file'],
         },
+         "django": {
+            "handlers": ["errors_file", "console"],
+            "level": "ERROR",
+            "propagate": True,
+        },
+        "e_shop.handlers": {
+            "handlers": ["errors_file", "console"],
+            "level": "ERROR",
+            "propagate": False,
+        },
     }
 }
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",
+    "allauth.account.auth_backends.AuthenticationBackend",
+]
+ACCOUNT_LOGIN_METHODS = {"email"}
+
+ACCOUNT_SIGNUP_FIELDS = [
+    "email*",
+    "password1*",
+    "password2*",
+]
+
+ACCOUNT_EMAIL_VERIFICATION = "none"
+
+LOGIN_REDIRECT_URL = "/book/"
+LOGOUT_REDIRECT_URL = "/book/"
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
+if DEBUG:
+    INTERNAL_IPS = [
+    "127.0.0.1",# дозволяє показувати панель локально
+    ]
